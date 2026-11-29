@@ -63,17 +63,17 @@ Record each demo working (`--show` windows + terminal) *before* the talk.
 If a demo fails live, play the recording and keep narrating - the audience
 came for the ideas.
 
-## Browser editions (`web/`) - the online demo lab
+## Browser editions (repo root) - the online demo lab
 
 Static re-implementations that run the same ideas in any modern browser -
 no Python, no server, hostable on GitHub Pages:
 
 | Page | Stack | Notes |
 | ---- | ----- | ----- |
-| `web/demo0/` | transformers.js + whisper-tiny (wasm) | Voice-controlled mini deck ("Lanjut"/"Kembali") |
-| `web/demo1/` | MediaPipe PoseLandmarker | Webcam people counter + raised hands; feeds Demo 2 via localStorage |
-| `web/demo2-stlite/` | stlite (real Streamlit in Pyodide) | Reads Demo 1's counts live; labeled simulation fallback |
-| `web/demo3/` | MQTT.js over `wss://broker.emqx.io:8084` | Phone IMU -> public broker -> live feed + shake detection; simulator fallback |
+| `demo0/` | transformers.js + whisper-tiny (wasm) | Voice-controlled mini deck ("Lanjut"/"Kembali") |
+| `demo1/` | MediaPipe PoseLandmarker | Webcam people counter + raised hands; feeds Demo 2 via localStorage |
+| `demo2-stlite/` | stlite (real Streamlit in Pyodide) | Reads Demo 1's counts live; labeled simulation fallback |
+| `demo3/` | MQTT.js over `wss://broker.emqx.io:8084` | Phone IMU -> public broker -> live feed + shake detection; simulator fallback |
 | [Historical simulation lab](https://vanipy.com/naga/demo-lab-simulation/) | Built-in React wrapper | Four portable demonstrations with simulated controls; no actual sensors or camera |
 
 First load needs internet (models/wheels from public CDNs, then cached).
@@ -88,7 +88,7 @@ gh api repos/{owner}/naga/pages -X POST -f "source[branch]=main" -f "source[path
 # live at https://<username>.github.io/naga/ in ~1 minute (this copy: https://vanipy.com/naga/)
 ```
 
-(The repo root `index.html` redirects into `web/`, so serving from the root works as-is.)
+(The repo root `index.html` is the demo lab page, so serving from the root works as-is.)
 
 
 ## Historical simulation lab
