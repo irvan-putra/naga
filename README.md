@@ -28,9 +28,9 @@ itself the point of Demo 3: the transport is the product.
 | Time | Demo | Shows | Run |
 | ---- | ---- | ----- | --- |
 | 0:00-2:00 | Demo 0 - voice slide control | faster-whisper, zero-latency local ASR. Say "Lanjut" / "Kembali" | `python demo0_voice_slides/main.py` |
-| 2:00-6:00 | Demo 1 - audience counter (TI) | YOLO pose: counts people, detects raised hands | `python demo1_vision_counter/main.py --show` |
-| 6:00-9:00 | Demo 2 - live dashboard (SI) | counts stream into a Streamlit polling/BI dashboard | `streamlit run demo2_dashboard/app.py` |
-| 9:00-12:00 | Demo 3 - sensor pipeline (SK) | MQTT topics trigger local hardware loops | `python demo3_sensor_mqtt/main.py` |
+| 2:00-6:00 | Demo 1 - audience counter (Teknik Informatika) | YOLO pose: counts people, detects raised hands | `python demo1_vision_counter/main.py --show` |
+| 6:00-9:00 | Demo 2 - live dashboard (Sistem Informasi) | counts stream into a Streamlit polling/BI dashboard | `streamlit run demo2_dashboard/app.py` |
+| 9:00-12:00 | Demo 3 - sensor pipeline (Sistem Komputer) | MQTT topics trigger local hardware loops | `python demo3_sensor_mqtt/main.py` |
 
 ## Setup
 
