@@ -34,6 +34,9 @@ itself the point of Demo 3: the transport is the product.
 
 ## Setup
 
+After cloning, run `sh ci/install-hooks.sh` once, so the identity check runs
+before every commit.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
