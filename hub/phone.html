@@ -30,10 +30,17 @@ ws.onopen  = () => statusEl.textContent = 'connected to ' + location.host;
 ws.onclose = () => statusEl.textContent = 'disconnected - reload to retry';
 
 // --- microphone: PCM16 mono, sent as base64 chunks (~100 ms each) ---
-let micOn = false;
+let micOn = false, micSrc = null, micProc = null;
 document.getElementById('mic').onclick = async () => {
   micOn = !micOn; document.getElementById('mic').classList.toggle('on', micOn);
-  if (!micOn) return;
+  // Turning the microphone off has to stop the audio, not just the button: the
+  // processor keeps calling onaudioprocess after the click, and every call sent a
+  // chunk to the laptop, so a phone that looked muted was still streaming.
+  if (!micOn) {
+    if (micProc) { micProc.onaudioprocess = null; micProc.disconnect(); micProc = null; }
+    if (micSrc) { micSrc.disconnect(); micSrc = null; }
+    return;
+  }
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const ctx = new AudioContext();                 // usually 44.1/48 kHz
   const src = ctx.createMediaStreamSource(stream);
@@ -45,6 +52,7 @@ document.getElementById('mic').onclick = async () => {
     const b64 = btoa(String.fromCharCode(...new Uint8Array(pcm.buffer)));
     ws.send(JSON.stringify({ kind: 'audio', rate: ctx.sampleRate, data: b64 }));
   };
+  micSrc = src; micProc = proc;
   src.connect(proc); proc.connect(ctx.destination);
 };
 
