@@ -108,6 +108,10 @@ A separately labeled, portable browser page with simulations of all four demonst
 
 *Additional concept illustration, not a real application screenshot or evidence of a completed live demo. The examples and demos here should be treated as simulations unless a live run is shown.*
 
+## Roadmap
+
+- The phone page is measured in a browser: `tools/coverage.mjs` loads `hub/phone.html` with a fake camera and microphone and a stub laptop end, presses the page's own buttons, and prints the ranges it actually runs (9 of 17 today). The motion-sensor path needs a real device, and the demo pages that load MediaPipe and stlite from a CDN still need their own runs. [#2](https://github.com/irvan-putra/naga/issues/2)
+
 ---
 
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
