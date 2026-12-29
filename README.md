@@ -112,6 +112,7 @@ A separately labeled, portable browser page with simulations of all four demonst
 
 - The phone page is measured in a browser: `tools/coverage.mjs` loads `hub/phone.html` with a fake camera and microphone and a stub laptop end, presses the page's own buttons, and prints the ranges it actually runs (9 of 17 today). The motion-sensor path needs a real device, and the demo pages that load MediaPipe and stlite from a CDN still need their own runs. [#2](https://github.com/irvan-putra/naga/issues/2)
 - [Mutation testing: mutmut, the gate and the first measurement](https://github.com/irvan-putra/naga/issues/3)
+- **The three questions, one per demo (idea).** Each demo automates a small piece of work, and [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) give the checklist the talk does not: whether it should be automated, what reliable and controllable mean with one laptop and one phone, and who is better off than doing it by hand. Nothing built. [#4](https://github.com/irvan-putra/naga/issues/4)
 
 ---
 
